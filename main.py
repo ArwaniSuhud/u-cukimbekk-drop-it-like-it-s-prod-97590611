@@ -17,6 +17,10 @@ ENTRY = (
 
 def main():
     os.umask(0o022)
+    # Gate check: the entry must be one line of 1-280 characters.
+    text = ENTRY.strip()
+    assert 1 <= len(text) <= 280, "entry out of gate: %d chars" % len(text)
+    assert "\n" not in text, "entry must be a single line"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8", newline="\n") as f:
